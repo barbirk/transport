@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Les Transports — Québec vers 1905</title>
+  <meta name="description" content="Application éducative interactive sur les transports au Québec vers 1905.">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#D4A843">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-theme="light">
+  <div class="app-container">
+    <header>
+      <div class="header-brand" id="btn-home">
+        <span class="header-logo">🚂</span>
+        <span class="header-title" data-i18n="app.title">Les Transports</span>
+      </div>
+      <div class="header-controls">
+        <div class="xp-counter">⭐ <span id="xp-total">0</span></div>
+        <button class="icon-btn" id="btn-lang">EN</button>
+        <button class="icon-btn" id="btn-theme">🌙</button>
+      </div>
+    </header>
+
+    <main class="viewer-container" id="app-view">
+
+      <!-- HOME -->
+      <section id="view-home">
+        <div class="hero">
+          <div class="floating-emojis"></div>
+          <h1 data-i18n="home.title">Les Transports<br>vers 1905</h1>
+          <p data-i18n="home.subtitle">Découvre comment on se déplaçait au Québec!</p>
+        </div>
+        <div class="train-track"></div>
+        <div class="nav-grid">
+          <div class="nav-card" data-view="lessons">
+            <div class="nav-icon">📚</div>
+            <h2 data-i18n="home.lessons">Mes Leçons</h2>
+            <p class="nav-desc" data-i18n="home.lessons.desc">Explore les trois dossiers</p>
+            <div class="progress-container"><div class="progress-fill" id="prog-lessons" style="width:0%"></div></div>
+          </div>
+          <div class="nav-card" data-view="quiz">
+            <div class="nav-icon">🎯</div>
+            <h2 data-i18n="home.quiz">Quiz</h2>
+            <p class="nav-desc" data-i18n="home.quiz.desc">Teste tes connaissances!</p>
+            <div class="progress-container"><div class="progress-fill" id="prog-quiz" style="width:0%"></div></div>
+          </div>
+          <div class="nav-card" data-view="games">
+            <div class="nav-icon">🎮</div>
+            <h2 data-i18n="home.games">Mini-Jeux</h2>
+            <p class="nav-desc" data-i18n="home.games.desc">Joue et apprends!</p>
+            <div class="progress-container"><div class="progress-fill" id="prog-games" style="width:0%"></div></div>
+          </div>
+          <div class="nav-card" data-view="glossary">
+            <div class="nav-icon">📖</div>
+            <h2 data-i18n="home.glossary">Glossaire</h2>
+            <p class="nav-desc" data-i18n="home.glossary.desc">Les mots importants</p>
+          </div>
+        </div>
+        <div class="mascot-container">
+          <div class="mascot">🚂</div>
+          <div class="speech-bubble" id="mascot-msg" data-i18n="mascot.welcome">
+            Tchou tchou! Je suis Loco, ton guide. Monte à bord pour découvrir les transports de 1905!
+          </div>
+        </div>
+      </section>
+
+      <!-- LESSONS LIST -->
+      <section id="view-lessons" class="hidden">
+        <div class="screen-header">
+          <button class="icon-btn" data-back>←</button>
+          <h1 class="screen-title" data-i18n="lessons.title">📚 Mes Leçons</h1>
+        </div>
+        <div class="list-grid" id="lessons-list"></div>
+      </section>
+
+      <!-- LESSON DETAIL -->
+      <section id="view-lesson-detail" class="hidden">
+        <div class="screen-header">
+          <button class="icon-btn" data-back>←</button>
+          <h1 class="screen-title" id="lesson-title"></h1>
+        </div>
+        <div class="viewer-content" id="lesson-content"></div>
+        <div class="viewer-controls">
+          <button class="btn-accent" id="btn-lesson-complete" data-i18n="lesson.complete">✅ Leçon terminée!</button>
+        </div>
+      </section>
+
+      <!-- QUIZ LIST -->
+      <section id="view-quiz" class="hidden">
+        <div class="screen-header">
+          <button class="icon-btn" data-back>←</button>
+          <h1 class="screen-title" data-i18n="quiz.title">🎯 Quiz</h1>
+        </div>
+        <div class="list-grid" id="quiz-list"></div>
+      </section>
+
+      <!-- QUIZ ACTIVE -->
+      <section id="view-quiz-active" class="hidden">
+        <div class="quiz-header">
+          <button class="icon-btn" id="btn-quit-quiz">✕</button>
+          <div class="progress-container" style="flex:1;margin:0 16px;"><div class="progress-fill" id="quiz-progress" style="width:0%"></div></div>
+          <div class="lives" id="quiz-lives">❤️❤️❤️</div>
+        </div>
+        <div id="quiz-content"></div>
+      </section>
+
+      <!-- GAMES LIST -->
+      <section id="view-games" class="hidden">
+        <div class="screen-header">
+          <button class="icon-btn" data-back>←</button>
+          <h1 class="screen-title" data-i18n="games.title">🎮 Mini-Jeux</h1>
+        </div>
+        <div class="list-grid" id="games-list"></div>
+      </section>
+
+      <!-- GAME ACTIVE -->
+      <section id="view-game-active" class="hidden">
+        <div class="screen-header">
+          <button class="icon-btn" id="btn-quit-game">✕</button>
+          <h1 class="screen-title" id="game-title"></h1>
+        </div>
+        <div id="game-content"></div>
+      </section>
+
+      <!-- GLOSSARY -->
+      <section id="view-glossary" class="hidden">
+        <div class="screen-header">
+          <button class="icon-btn" data-back>←</button>
+          <h1 class="screen-title" data-i18n="glossary.title">📖 Glossaire</h1>
+        </div>
+        <input type="text" class="search-bar" id="glossary-search" data-i18n-ph="glossary.search" placeholder="🔍 Chercher un mot…">
+        <div class="glossary-list" id="glossary-list"></div>
+      </section>
+
+      <!-- RESULTS -->
+      <section id="view-results" class="hidden">
+        <div class="results-container">
+          <div class="mascot" style="font-size:5rem;margin-bottom:16px;">🚂</div>
+          <h1 class="screen-title" id="results-title"></h1>
+          <div class="score-circle"><span id="results-score"></span></div>
+          <p style="font-size:1.5rem;color:var(--accent-gold);margin-bottom:var(--s-lg);">
+            <span id="results-xp"></span> <span data-i18n="results.xp">étoiles!</span>
+          </p>
+          <div style="display:flex;gap:16px;justify-content:center;">
+            <button class="btn-outline" id="btn-results-home" data-i18n="results.home">Accueil</button>
+            <button class="btn-accent" id="btn-results-retry" data-i18n="results.retry">Réessayer</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
